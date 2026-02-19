@@ -1,0 +1,621 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ramesh Perumal | AI Solutions Architect</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #0f766e;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            padding: 2rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .hero {
+            padding: 6rem 5% 4rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #cbd5e0;
+        }
+        
+        .section {
+            padding: 5rem 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .skill-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .experience {
+            background: #f1f5f9;
+        }
+        
+        .experience-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .exp-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .exp-company {
+            color: var(--accent);
+            font-weight: 500;
+        }
+        
+        .exp-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .exp-bullets {
+            padding-left: 1.5rem;
+        }
+        
+        .exp-bullets li {
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .exp-bullets li::before {
+            content: '•';
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        .projects {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .project-img {
+            height: 180px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: #e2e8f0;
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .publications {
+            background: #f0f9ff;
+        }
+        
+        .pub-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pub-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .pub-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pub-item p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .awards {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .award-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .award-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .contact {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            color: #cbd5e0;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+        
+        footer {
+            background: #1e293b;
+            color: #cbd5e0;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Ramesh Perumal</a>
+                <div class="nav-links">
+                    <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#publications">Publications</a>
+                    <a href="#awards">Awards</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>AI Solutions Architect</h1>
+            <p>12+ years leading AI innovation for Fortune 500 companies with expertise in computer vision, LLM optimization, and agentic systems</p>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technical Expertise</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Computer Vision</h3>
+                    <p>ALPR optimization, YOLO models (v4, v11n), WPOD-NET, object detection on edge devices, ultrasound imaging, rail defect detection</p>
+                </div>
+                <div class="skill-card">
+                    <h3>LLM Optimization</h3>
+                    <p>INT4 quantization (SEA-LION-v4), model serving (vLLM, OpenVINO), RAG systems, LLM agent frameworks (LangGraph, AutoGen)</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Edge AI & Deployment</h3>
+                    <p>OpenVINO, oneAPI, Intel AI tools, GPU/NPU optimization, Docker/Kubernetes, Azure AI Foundry</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Infrastructure</h3>
+                    <p>Docker, Kubernetes, CI/CD, MongoDB, Cassandra, SQLite, Qdrant, Azure AI</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Research & Development</h3>
+                    <p>Algorithm development, hardware implementation, computational efficiency, academic publishing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section experience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Professional Experience</h2>
+            </div>
+            
+            <div class="experience-item">
+                <div class="exp-header">
+                    <div>
+                        <span class="exp-title">Software Enabling & Optimization Engineer</span>
+                        <span class="exp-company">Intel</span>
+                    </div>
+                    <span class="exp-date">January 2022 – Present</span>
+                </div>
+                <ul class="exp-bullets">
+                    <li><strong>ALPR Optimization:</strong> Reduced license plate detection latency by 80% using optimized YOLOv4 and WPOD-NET models; Enabled Fujitsu to improve ALPR performance by 15X and deploy in DX Innovation Platform</li>
+<li><strong>Ultrasound Imaging (Samsung Medison):</strong> Achieved >20% higher throughput for NerveTrack™ and Live HeartAssist™ on Intel Core Ultra Processor; Reduced GPU utilization from 100% to <20% while running OpenCL applications; Reduced execution time of matrix multiplication on GPU by 10X from 27ms to 2.7ms</li>
+                    <li><strong>Rail Track Defect Detection (L&T Technology Services):</strong> Achieved 60fps for real-time camera feeds on integrated GPU in 11th Gen Intel Core Processor at 55% lower cost compared to discrete GPU deployment; Enabled customer to integrate optimized model without changing their compiler</li>
+                    <li><strong>Multi-Platform Optimization:</strong> Led Constems-AI to demonstrate 2.89-40X faster performance for AI Visual Inspector and RetailAnalytics use cases on Intel Core Ultra Processor at CES'25</li>
+                    <li><strong>Medical Imaging:</strong> Developed YOLOv11n-based polyp detection in colonoscopy video; Enabled Onyx to demonstrate polyp detection on CPU, integrated GPU & NPU in Medical Cart Computer at HIMSS'25</li>
+                    <li><strong>AI Mentorship:</strong> Earned AI: From Idea to Production Lead badge for mentoring 50+ engineers in adopting AI technologies</li>
+                    <li><strong>Research Impact:</strong> Guided PhD student from Universiti Sains Malaysia, leading to successful IEEE Access publication on deep learning-based cyberbullying detection (2024)</li>
+                    <li><strong>Knowledge Sharing:</strong> Published 11 whitepapers and conducted 5 technical workshops on inference performance optimization for Intel platforms</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="exp-header">
+                    <div>
+                        <span class="exp-title">Computer Vision Solution Engineer</span>
+                        <span class="exp-company">Intel</span>
+                    </div>
+                    <span class="exp-date">September 2021 – January 2022</span>
+                </div>
+                <ul class="exp-bullets">
+                    <li><strong>Dwell Time Analytics:</strong> Created reference architecture for Person Re-Identification to improve customer behavior analytics with optimized shelf layout and digital signage</li>
+                    <li><strong>Containerized ALPR:</strong> Built ALPR solution for security barrier use case detecting license plates in video streams using Intel DL Streamer</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="exp-header">
+                    <div>
+                        <span class="exp-title">Senior Engineer</span>
+                        <span class="exp-company">IEI Integration Corp</span>
+                    </div>
+                    <span class="exp-date">August 2016 – September 2021</span>
+                </div>
+                <ul class="exp-bullets">
+                    <li><strong>Automated Optical Inspection:</strong> Designed computer vision applications reducing functional/hardware testing time by 50% in factories</li>
+                    <li><strong>Polyp Classification:</strong> Reduced colonoscopy video classification latency from 850ms (Intel Xeon CPU) to 75ms (Intel Movidius VPU) using C++, LMDB & OpenVINO</li>
+                    <li><strong>Medical Data Analysis:</strong> Automated statistical analysis of sleep data from CPAP devices on Azure cloud using Java, RabbitMQ, Cassandra-DB & REST API</li>
+                    <li><strong>Hardware Acceleration:</strong> Demonstrated hardware-accelerated video transcoding capabilities of Mustang-200 for official product data sheet</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="exp-header">
+                    <div>
+<span class="exp-title">Senior Research Fellow</span>
+                        <span class="exp-company">Indian Statistical Institute</span>
+                    </div>
+                    <span class="exp-date">May 2012 – July 2013</span>
+                </div>
+                <ul class="exp-bullets">
+                    <li><strong>Neural Network Modeling:</strong> Developed computational model of hippocampal CA3-CA1 neuronal network using MATLAB to investigate memory and learning functions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">Samsung AI Ultrasound</div>
+                    <div class="project-content">
+                        <h3>AI-Powered Ultrasounds on Edge</h3>
+                        <p>Enabled Samsung's first cart-based AI-powered Ultrasounds without discrete graphics, achieving 20% higher throughput on Intel Core Ultra Processor</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">OpenVINO</span>
+                            <span class="tech-tag">GPU Optimization</span>
+                            <span class="tech-tag">Computer Vision</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">Fujitsu ALPR</div>
+                    <div class="project-content">
+                        <h3>Ultra-Fast License Plate Recognition</h3>
+                        <p>Reduced ALPR latency by 80% and improved performance by 15X for Fujitsu's DX Innovation Platform</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">YOLOv4</span>
+                            <span class="tech-tag">WPOD-NET</span>
+                            <span class="tech-tag">Edge AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">Rail Defect Detection</div>
+                    <div class="project-content">
+                        <h3>Real-Time Track Inspection</h3>
+                        <p>Achieved 60fps for real-time camera feeds on integrated GPU at 55% lower cost than discrete GPU solutions</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">YOLO-v3-tiny</span>
+                            <span class="tech-tag">OpenVINO</span>
+                            <span class="tech-tag">Edge Deployment</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">NeuLive</div>
+                    <div class="project-content">
+                        <h3>Wireless Neuromodulator</h3>
+                        <p>Commercialized NeuLive, a wireless neuromodulator for Parkinson's treatment, leading to FDA approval and commercial launch</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Neuroengineering</span>
+                            <span class="tech-tag">Biomedical Devices</span>
+                            <span class="tech-tag">Wireless Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publications" class="section publications">
+        <div class="container">
+            <div class="section-title">
+                <h2>Research Publications</h2>
+            </div>
+            <div class="pub-list">
+                <div class="pub-item">
+<h3>High-Precision and Efficient Suppression of Pathological Brain Activity in Parkinsonian Rats</h3>
+                    <p>Deep Brain Stimulation, 2025</p>
+                </div>
+                <div class="pub-item">
+                    <h3>A Chained Deep Learning Model for Fine-Grained Cyberbullying Detection</h3>
+                    <p>IEEE Access, 2024</p>
+                </div>
+                <div class="pub-item">
+                    <h3>Predicting and suppressing non-stationary, pathological neural oscillation</h3>
+                    <p>Annual Meeting of Society of Neuroscience, 2021</p>
+                </div>
+                <div class="pub-item">
+                    <h3>A computationally-efficient, online-learning algorithm for detecting high-voltage spindles</h3>
+                    <p>Annals of Biomedical Engineering, 2020</p>
+                </div>
+                <div class="pub-item">
+                    <h3>Optimization and implementation of wavelet-based algorithms</h3>
+                    <p>ACM Transactions on Embedded Computing Systems, 2019</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards" class="section awards">
+        <div class="container">
+            <div class="section-title">
+                <h2>Awards & Recognition</h2>
+            </div>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">🏆</div>
+                    <h3>Intel Divisional Recognition Awards</h3>
+                    <p>6 awards for excellence in leading AI projects (Jan'23-Jan'25)</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">🌐</div>
+                    <h3>China Tech Tour</h3>
+                    <p>Top 20 global talents (Jul'25)</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">📚</div>
+                    <h3>Industrial Advisory Panel</h3>
+                    <p>University of Malaysia, Sarawak (Oct'23-Jan'25)</p>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">✨</div>
+                    <h3>Taiwan Employment Gold Card</h3>
+                    <p>Recognition for contributions in digital technology (Jan'25-Jan'28)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p>Open to new opportunities and collaborations in AI architecture, research, and development</p>
+            <div class="social-links">
+                <a href="https://github.com/ramesh-dev-code" class="social-link">GitHub</a>
+                <a href="https://www.linkedin.com/in/ramesh-perumal-phd-16831223/" class="social-link">LinkedIn</a>
+                <a href="mailto:ramesh@aiarchitect.com" class="social-link">Email</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Dr. Ramesh Perumal | AI Solutions Architect</p>
+        </div>
+    </footer>
+</body>
+</html>
